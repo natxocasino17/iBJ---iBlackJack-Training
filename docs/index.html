@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iBlackJack Training - Descargar APK</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a2e0a 0%, #1a4a1a 50%, #0a2e0a 100%);
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      margin-top: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 2.5em; margin-bottom: 8px; }
+    .subtitle { color: #90ee90; font-size: 1.1em; margin-bottom: 30px; }
+    .badge {
+      display: inline-block;
+      background: #ffd700;
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    .download-btn {
+      display: block;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
+      text-decoration: none;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 1.2em;
+      font-weight: bold;
+      margin: 10px 0;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 3px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 15px rgba(46,204,113,0.3);
+    }
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(46,204,113,0.5);
+    }
+    .download-btn.secondary {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      box-shadow: 0 4px 15px rgba(52,152,219,0.3);
+    }
+    .features { text-align: left; margin: 30px 0; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 20px; }
+    .features h3 { color: #ffd700; margin-bottom: 12px; }
+    .features li { list-style: none; padding: 5px 0; color: #ddd; }
+    .features li::before { content: "✅ "; }
+    .instructions { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3); border-radius: 12px; padding: 20px; margin: 20px 0; text-align: left; }
+    .instructions h3 { color: #ffd700; margin-bottom: 10px; }
+    .instructions ol { padding-left: 20px; }
+    .instructions li { padding: 4px 0; color: #ddd; }
+    .footer { margin-top: 30px; color: #888; font-size: 0.85em; }
+    .releases-link { color: #90ee90; text-decoration: none; }
+    .releases-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:4em;">🃏</div>
+    <h1>iBlackJack Training</h1>
+    <p class="subtitle">Entrena al más alto nivel profesional</p>
+    <div class="badge" id="version-badge">Cargando versión...</div>
+
+    <a href="https://github.com/natxocasino17/iBJ---iBlackJack-Training/releases/latest/download/app-arm64-v8a-release.apk"
+       class="download-btn">
+      📱 Descargar APK (ARM64 — Recomendado)
+    </a>
+    <a href="https://github.com/natxocasino17/iBJ---iBlackJack-Training/releases/latest/download/app-release.apk"
+       class="download-btn secondary">
+      📦 Descargar APK Universal
+    </a>
+
+    <div class="instructions">
+      <h3>🔧 Cómo instalar en Android</h3>
+      <ol>
+        <li>Descarga el APK en tu teléfono</li>
+        <li>Ve a <strong>Ajustes → Seguridad</strong></li>
+        <li>Activa <strong>"Instalar apps de fuentes desconocidas"</strong></li>
+        <li>Abre el archivo APK descargado</li>
+        <li>Pulsa <strong>Instalar</strong> y disfruta</li>
+      </ol>
+    </div>
+
+    <div class="features">
+      <h3>🎯 ¿Qué incluye?</h3>
+      <ul>
+        <li>Estrategia Básica Perfecta (6 mazos, H17)</li>
+        <li>Conteo Hi-Lo con True Count en tiempo real</li>
+        <li>Desviaciones Illustrious 18 + Fab 4</li>
+        <li>Side Bets: Perfect Pairs y 21+3</li>
+        <li>Crupier animado con comentarios sarcásticos</li>
+        <li>Asistente de IA integrado</li>
+        <li>Historial de sesiones y análisis de errores</li>
+        <li>Bankroll virtual con recargas ilimitadas</li>
+      </ul>
+    </div>
+
+    <p class="footer">
+      <a href="https://github.com/natxocasino17/iBJ---iBlackJack-Training/releases" class="releases-link">
+        Ver todas las versiones →
+      </a>
+    </p>
+  </div>
+
+  <script>
+    fetch('https://api.github.com/repos/natxocasino17/iBJ---iBlackJack-Training/releases/latest')
+      .then(r => r.json())
+      .then(data => {
+        if (data.tag_name) {
+          document.getElementById('version-badge').textContent = data.tag_name;
+        }
+      })
+      .catch(() => {
+        document.getElementById('version-badge').textContent = 'Última versión';
+      });
+  </script>
+</body>
+</html>
