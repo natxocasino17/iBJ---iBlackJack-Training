@@ -13,6 +13,9 @@ on:
         required: false
         default: 'latest'
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     name: Build Android APK
@@ -52,10 +55,8 @@ jobs:
 
       - name: 🏗️ Build APK (Release)
         run: |
-          flutter build apk \
-            --release \
-            --target-platform android-arm64 \
-            --split-per-abi
+          flutter build apk --release
+          flutter build apk --release --split-per-abi
 
       - name: 📋 Get version info
         id: version
@@ -67,12 +68,13 @@ jobs:
           echo "Version: v${VERSION}-build${BUILD_NUM}"
 
       - name: 🚀 Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ steps.version.outputs.version }}
           name: "🃏 iBlackJack Training ${{ steps.version.outputs.version }}"
           draft: false
           prerelease: false
+          fail_on_unmatched_files: false
           files: |
             build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
             build/app/outputs/flutter-apk/app-release.apk
@@ -107,7 +109,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 📊 Upload APK as artifact (fallback)
+      - name: 📊 Upload APK as artifact (backup)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: iBlackJack-APK-${{ steps.version.outputs.version }}
