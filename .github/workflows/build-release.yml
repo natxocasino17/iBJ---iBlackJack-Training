@@ -44,8 +44,7 @@ jobs:
             --platforms android \
             --org com.natxocasino \
             --project-name iblackjack_training \
-            --no-pub \
-            --overwrite 2>/dev/null || true
+            --no-pub 2>/dev/null || true
 
       - name: 📦 Install dependencies
         run: flutter pub get
