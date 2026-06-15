@@ -40,11 +40,16 @@ jobs:
 
       - name: 🏗️ Initialize platform files
         run: |
+          # Generate in temp dir so our lib/ code is NEVER touched
+          mkdir -p /tmp/flutter_init
+          cd /tmp/flutter_init
           flutter create . \
             --platforms android \
             --org com.natxocasino \
             --project-name iblackjack_training \
-            --no-pub 2>/dev/null || true
+            --no-pub
+          # Copy only the android/ platform files back to our project
+          cp -r android/ $GITHUB_WORKSPACE/
 
       - name: 📦 Install dependencies
         run: flutter pub get
